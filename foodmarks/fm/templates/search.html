@@ -82,7 +82,7 @@
       valueField: 'value',
       labelField: 'value',
       searchField: ['value'],
-      options: tags,
+      refreshThrottle: 0,
       closeAfterSelect: true,
       render: {
         option: function(data, escape) {
@@ -94,13 +94,10 @@
           return '<div class="' + cls + '">' + escape(data.value) + '</div>';
         }
       },
-      onItemAdd: function(value) {
-        submitForm();
-      },
-      onItemRemove: function(value) {
-        submitForm();
-      }
+      onChange: submitForm
     });
+    // Let Tom Select read free-text terms from the input before adding tags.
+    ts.addOptions(tags);
 
     $('.form-check-input').change(submitForm);
 
